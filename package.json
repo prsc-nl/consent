@@ -1,0 +1,49 @@
+{
+  "name": "@prsc-nl/consent",
+  "version": "0.1.0",
+  "description": "PRSC's cookie banner and statistics for a Next.js site, on top of c15t: one settings object for the banner, Google Consent Mode, cookieless PostHog and a client portal's banner.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/prsc-nl/consent.git"
+  },
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./c15t": { "types": "./dist/c15t.d.ts", "default": "./dist/c15t.js" },
+    "./posthog": { "types": "./dist/posthog.d.ts", "default": "./dist/posthog.js" },
+    "./react": { "types": "./dist/react.d.ts", "default": "./dist/react.js" },
+    "./next": { "types": "./dist/next.d.ts", "default": "./dist/next.js" },
+    "./portal": { "types": "./dist/portal.d.ts", "default": "./dist/portal.js" }
+  },
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@c15t/browser": "3.2.2",
+    "@c15t/integrations": "3.2.2"
+  },
+  "peerDependencies": {
+    "c15t": "3.2.2",
+    "next": ">=16",
+    "posthog-js": "^1.300.0",
+    "react": ">=19"
+  },
+  "peerDependenciesMeta": {
+    "posthog-js": { "optional": true }
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "c15t": "3.2.2",
+    "next": "16.4.6",
+    "posthog-js": "^1.465.1",
+    "react": "19.3.0",
+    "typescript": "^5"
+  }
+}
