@@ -90,7 +90,9 @@ initPostHog(site);
 ```
 
 ```ts
-// next.config.ts: PostHog's rewrites, and c15t's build step (a consent-server outage doesn't block deploys)
+// next.config.ts: PostHog's rewrites, a redirect that drops trailing slashes (PostHog needs
+// skipTrailingSlashRedirect, which would stop Next from doing it), and c15t's build step
+// (a consent-server outage doesn't block deploys). The site's own rewrites and redirects are kept.
 import { withConsent } from "@prsc-nl/consent/next";
 import { site } from "./lib/consent";
 export default withConsent(nextConfig, site);
